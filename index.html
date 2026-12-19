@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>goover.dev Discord Community — discord.goover.dev</title>
+  <meta name="description"
+    content="Join the official goover.dev Discord community (EN / DE) for Pelican &amp; Eggs, WoW AddOns, AegisTickets, GitPulse, SentinelGuard, Playnite Hub, and HashSolo." />
+  <meta name="theme-color" content="#070b14" />
+  <link rel="canonical" href="https://discord.goover.dev/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://discord.goover.dev/" />
+  <meta property="og:title" content="goover.dev Discord Community" />
+  <meta property="og:description"
+    content="Official EN / DE Discord community for Pelican &amp; Eggs, WoW AddOns, AegisTickets, GitPulse, Playnite Hub &amp; HashSolo." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg" />
+  <style>
+    :root {
+      --bg: #070b14;
+      --bg-card: rgba(15, 23, 42, 0.74);
+      --bg-card-hover: rgba(24, 35, 58, 0.9);
+      --border: rgba(148, 163, 184, 0.16);
+      --border-hover: rgba(88, 101, 242, 0.52);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --blurple: #5865f2;
+      --blurple-hover: #4752c4;
+      --emerald: #22c55e;
+      --font: "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * { box-sizing: border-box; }
+    html, body { margin: 0; min-height: 100%; }
+
+    body {
+      position: relative;
+      min-height: 100vh;
+      font-family: var(--font);
+      color: var(--text);
+      background-color: var(--bg);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 1rem 3rem;
+      overflow-x: hidden;
+    }
+
+    .bg-stage {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .bg-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(84px);
+      opacity: 0.42;
+      will-change: transform;
+    }
+
+    .orb-1 {
+      width: 540px;
+      height: 540px;
+      top: -160px;
+      left: -110px;
+      background: radial-gradient(circle, rgba(88, 101, 242, 0.55), transparent 70%);
+      animation: orbDrift1 18s ease-in-out infinite alternate;
+    }
+
+    .orb-2 {
+      width: 480px;
+      height: 480px;
+      top: 12%;
+      right: -140px;
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.42), transparent 70%);
+      animation: orbDrift2 22s ease-in-out infinite alternate;
+    }
+
+    .orb-3 {
+      width: 520px;
+      height: 520px;
+      bottom: -200px;
+      left: 30%;
+      background: radial-gradient(circle, rgba(129, 140, 248, 0.35), transparent 70%);
+      animation: orbDrift3 24s ease-in-out infinite alternate;
+    }
+
+    .bg-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, rgba(148, 163, 184, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.06) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: radial-gradient(ellipse 75% 70% at 50% 45%, #000 35%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 75% 70% at 50% 45%, #000 35%, transparent 100%);
+    }
+
+    @keyframes orbDrift1 {
+      from { transform: translate(0, 0) scale(1); }
+      to { transform: translate(40px, 35px) scale(1.08); }
+    }
+    @keyframes orbDrift2 {
+      from { transform: translate(0, 0) scale(1); }
+      to { transform: translate(-45px, 28px) scale(1.06); }
+    }
+    @keyframes orbDrift3 {
+      from { transform: translate(0, 0) scale(1); }
+      to { transform: translate(30px, -35px) scale(1.1); }
+    }
+
+    .wrap {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 820px;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.95rem;
+      letter-spacing: -0.01em;
+    }
+
+    .brand img {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+    }
+
+    .lang-switch {
+      display: inline-flex;
+      background: rgba(15, 23, 42, 0.8);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .lang-btn {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.3rem 0.7rem;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s var(--ease-out);
+    }
+
+    .lang-btn.active {
+      background: var(--blurple);
+      color: #fff;
+    }
+
+    .hero {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 2.25rem 2rem;
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      text-align: center;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.38rem 0.85rem;
+      border-radius: 999px;
+      background: rgba(34, 197, 94, 0.12);
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      color: #86efac;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 1.15rem;
+    }
+
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7); }
+      70% { box-shadow: 0 0 0 8px rgba(34, 197, 94, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); }
+    }
+
+    h1 {
+      margin: 0 0 0.75rem;
+      font-size: clamp(1.75rem, 4vw, 2.5rem);
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+      background: linear-gradient(135deg, #ffffff 0%, #c7d2fe 55%, #38bdf8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .subtitle {
+      margin: 0 auto 1.65rem;
+      max-width: 580px;
+      color: var(--muted);
+      font-size: 0.98rem;
+      line-height: 1.6;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      background: var(--blurple);
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.98rem;
+      padding: 0.85rem 1.75rem;
+      border-radius: 14px;
+      box-shadow: 0 10px 28px rgba(88, 101, 242, 0.38);
+      transition: transform 0.2s var(--ease-out), background 0.2s, box-shadow 0.2s;
+    }
+
+    .btn-primary:hover {
+      background: var(--blurple-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 14px 34px rgba(88, 101, 242, 0.5);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(30, 41, 59, 0.85);
+      color: #e2e8f0;
+      border: 1px solid var(--border);
+      font-weight: 600;
+      font-size: 0.9rem;
+      padding: 0.85rem 1.25rem;
+      border-radius: 14px;
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s, transform 0.2s var(--ease-out);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--border-hover);
+      background: var(--bg-card-hover);
+      transform: translateY(-1px);
+    }
+
+    .avatar-strip {
+      margin-top: 1.4rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      min-height: 32px;
+    }
+
+    .avatars {
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .avatars img {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 2px solid #0f172a;
+      margin-left: -7px;
+      object-fit: cover;
+      background: #1e293b;
+    }
+
+    .avatars img:first-child { margin-left: 0; }
+
+    .avatar-caption {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
+      gap: 0.9rem;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.15rem 1.2rem;
+      backdrop-filter: blur(14px);
+      transition: border-color 0.22s var(--ease-out), transform 0.22s var(--ease-out), background 0.22s;
+    }
+
+    .card:hover {
+      border-color: var(--border-hover);
+      background: var(--bg-card-hover);
+      transform: translateY(-2px);
+    }
+
+    .card-title {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-weight: 700;
+      font-size: 0.95rem;
+      margin: 0 0 0.35rem;
+      color: #f8fafc;
+    }
+
+    .card-desc {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.83rem;
+      line-height: 1.5;
+    }
+
+    .footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding-top: 0.4rem;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .footer a {
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .footer a:hover { color: var(--accent); }
+
+    .toast {
+      position: fixed;
+      bottom: 1.5rem;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: rgba(15, 23, 42, 0.95);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      color: #e0f2fe;
+      padding: 0.6rem 1.1rem;
+      border-radius: 12px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s, transform 0.2s;
+      z-index: 50;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (max-width: 560px) {
+      .hero { padding: 1.65rem 1.2rem; }
+      .cta-row { flex-direction: column; }
+      .btn-primary, .btn-secondary { width: 100%; justify-content: center; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="bg-stage" aria-hidden="true">
+    <div class="bg-orb orb-1"></div>
+    <div class="bg-orb orb-2"></div>
+    <div class="bg-orb orb-3"></div>
+    <div class="bg-grid"></div>
+  </div>
+
+  <main class="wrap">
+    <header class="topbar">
+      <a class="brand" href="https://goover.dev" target="_blank" rel="noopener noreferrer">
+        <img src="assets/logo.svg" alt="goover.dev Discord" />
+        <span>discord.goover.dev</span>
+      </a>
+      <div class="lang-switch" role="group" aria-label="Language switcher">
+        <button type="button" class="lang-btn active" data-lang="de">DE</button>
+        <button type="button" class="lang-btn" data-lang="en">EN</button>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="status-pill">
+        <span class="pulse-dot" aria-hidden="true"></span>
+        <span id="online-status">goover.dev · Online</span>
+      </div>
+
+      <h1 data-i18n="heroTitle">Willkommen auf dem goover.dev Discord</h1>
+      <p class="subtitle" data-i18n="heroDesc">
+        Die zentrale EN / DE Community für meine Open-Source- &amp; Premium-Projekte — mit Opt-In-Onboarding,
+        sofortigem Support, Releases und exklusiven Kundenbereichen.
+      </p>
+
+      <div class="cta-row">
+        <a id="join-btn" class="btn-primary" href="https://discord.gg/kNbcKyG5" target="_blank" rel="noopener noreferrer">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M20.317 4.37a19.79 19.79 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.061 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028ZM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418Zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418Z"/>
+          </svg>
+          <span data-i18n="joinBtn">Discord beitreten</span>
+        </a>
+
+        <button type="button" id="copy-btn" class="btn-secondary">
+          <span data-i18n="copyBtn">Invite-Link kopieren</span>
+        </button>
+      </div>
+
+      <div class="avatar-strip" id="avatar-strip" hidden>
+        <div class="avatars" id="avatars"></div>
+        <span class="avatar-caption" id="avatar-caption"></span>
+      </div>
+    </section>
+
+    <section class="grid" aria-label="Server Topics">
+      <article class="card">
+        <h2 class="card-title">🐳 Pelican &amp; Eggs</h2>
+        <p class="card-desc" data-i18n="cardPelican">Free &amp; Paid Pelican/Pterodactyl Eggs, Docker Images, Updates und direkter Setup-Support.</p>
+      </article>
+      <article class="card">
+        <h2 class="card-title">⚔️ WoW AddOns</h2>
+        <p class="card-desc" data-i18n="cardWow">Alle 8 CurseForge-AddOns (Retail, Classic &amp; Forever), Releases, Bugreports und Ideen.</p>
+      </article>
+      <article class="card">
+        <h2 class="card-title">🎫 AegisTickets</h2>
+        <p class="card-desc" data-i18n="cardAegis">Helpdesk-System, Addons, Updates und geschützter Kundenbereich für Lizenzinhaber.</p>
+      </article>
+      <article class="card">
+        <h2 class="card-title">🚀 GitPulse &amp; SentinelGuard</h2>
+        <p class="card-desc" data-i18n="cardGitpulse">Dev-Hub, Lizenzsystem, Webhooks, Changelogs und Self-Hosted Infrastruktur.</p>
+      </article>
+      <article class="card">
+        <h2 class="card-title">🎮 Playnite Hub</h2>
+        <p class="card-desc" data-i18n="cardPlaynite">Playnite 10+ Themes, Addons, NG-Plugins, Screenshots und Community-Feedback.</p>
+      </article>
+      <article class="card">
+        <h2 class="card-title">⛏️ HashSolo</h2>
+        <p class="card-desc" data-i18n="cardHashsolo">Solo Mining Pool, Node-Setup, GitHub-Updates und technischer Austausch.</p>
+      </article>
+    </section>
+
+    <footer class="footer">
+      <span>© <span id="year">2026</span> gOOvER · goover.dev</span>
+      <nav class="footer-links" aria-label="Links">
+        <a href="https://goover.dev" target="_blank" rel="noopener noreferrer">goover.dev</a>
+        <a href="https://donate.goover.dev" target="_blank" rel="noopener noreferrer">donate.goover.dev</a>
+        <a href="https://github.com/gOOvER" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </nav>
+    </footer>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      const GUILD_ID = "1158000498952126464";
+      let inviteUrl = "https://discord.gg/kNbcKyG5";
+      let onlineCount = null;
+
+      const I18N = {
+        de: {
+          heroTitle: "Willkommen auf dem goover.dev Discord",
+          heroDesc:
+            "Die zentrale EN / DE Community für meine Open-Source- & Premium-Projekte — mit Opt-In-Onboarding, sofortigem Support, Releases und exklusiven Kundenbereichen.",
+          joinBtn: "Discord beitreten",
+          copyBtn: "Invite-Link kopieren",
+          copied: "Invite-Link kopiert!",
+          onlineFmt: (n) => `goover.dev · ${n} Mitglieder online`,
+          onlineFallback: "goover.dev · Community Online",
+          activeNow: "gerade aktiv auf dem Server",
+          cardPelican: "Free & Paid Pelican/Pterodactyl Eggs, Docker Images, Updates und direkter Setup-Support.",
+          cardWow: "Alle 8 CurseForge-AddOns (Retail, Classic & Forever), Releases, Bugreports und Ideen.",
+          cardAegis: "Helpdesk-System, Addons, Updates und geschützter Kundenbereich für Lizenzinhaber.",
+          cardGitpulse: "Dev-Hub, Lizenzsystem, Webhooks, Changelogs und Self-Hosted Infrastruktur.",
+          cardPlaynite: "Playnite 10+ Themes, Addons, NG-Plugins, Screenshots und Community-Feedback.",
+          cardHashsolo: "Solo Mining Pool, Node-Setup, GitHub-Updates und technischer Austausch.",
+        },
+        en: {
+          heroTitle: "Welcome to the goover.dev Discord",
+          heroDesc:
+            "The central EN / DE community for my open-source & commercial projects — featuring opt-in onboarding, fast support, live releases, and dedicated customer areas.",
+          joinBtn: "Join Discord",
+          copyBtn: "Copy Invite Link",
+          copied: "Invite link copied!",
+          onlineFmt: (n) => `goover.dev · ${n} members online`,
+          onlineFallback: "goover.dev · Community Online",
+          activeNow: "active on the server right now",
+          cardPelican: "Free & paid Pelican/Pterodactyl eggs, Docker images, releases, and direct setup support.",
+          cardWow: "All 8 CurseForge add-ons (Retail, Classic & Forever), releases, bug reports, and ideas.",
+          cardAegis: "Helpdesk platform, add-ons, updates, and private customer area for license holders.",
+          cardGitpulse: "Dev hub, licensing platform, webhooks, changelogs, and self-hosted infrastructure.",
+          cardPlaynite: "Playnite 10+ themes, add-ons, NG plugins, showcases, and community feedback.",
+          cardHashsolo: "Solo mining pool, node setup, GitHub updates, and technical discussion.",
+        },
+      };
+
+      let lang = localStorage.getItem("discord_goover_lang") ||
+        (navigator.language && navigator.language.toLowerCase().startsWith("de") ? "de" : "en");
+      if (!I18N[lang]) lang = "de";
+
+      function applyLang(next) {
+        lang = I18N[next] ? next : "de";
+        localStorage.setItem("discord_goover_lang", lang);
+        document.documentElement.lang = lang;
+        const dict = I18N[lang];
+        document.querySelectorAll("[data-i18n]").forEach((el) => {
+          const key = el.getAttribute("data-i18n");
+          if (dict[key]) el.textContent = dict[key];
+        });
+        document.querySelectorAll(".lang-btn").forEach((btn) => {
+          btn.classList.toggle("active", btn.getAttribute("data-lang") === lang);
+        });
+        const statusEl = document.getElementById("online-status");
+        statusEl.textContent = onlineCount !== null ? dict.onlineFmt(onlineCount) : dict.onlineFallback;
+        const capEl = document.getElementById("avatar-caption");
+        if (capEl) capEl.textContent = dict.activeNow;
+      }
+
+      document.querySelectorAll(".lang-btn").forEach((btn) => {
+        btn.addEventListener("click", () => applyLang(btn.getAttribute("data-lang")));
+      });
+
+      document.getElementById("year").textContent = String(new Date().getFullYear());
+      applyLang(lang);
+
+      function showToast(text) {
+        const t = document.getElementById("toast");
+        t.textContent = text;
+        t.classList.add("show");
+        setTimeout(() => t.classList.remove("show"), 2200);
+      }
+
+      document.getElementById("copy-btn").addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(inviteUrl);
+          showToast(I18N[lang].copied);
+        } catch {
+          window.prompt("Invite:", inviteUrl);
+        }
+      });
+
+      fetch(`https://discord.com/api/guilds/${GUILD_ID}/widget.json`)
+        .then((r) => (r.ok ? r.json() : null))
+        .then((data) => {
+          if (!data) return;
+          if (typeof data.presence_count === "number") {
+            onlineCount = data.presence_count;
+            applyLang(lang);
+          }
+          if (typeof data.instant_invite === "string" && data.instant_invite.startsWith("https://discord")) {
+            inviteUrl = data.instant_invite.replace("https://discord.com/invite/", "https://discord.gg/");
+            document.getElementById("join-btn").href = inviteUrl;
+          }
+          if (Array.isArray(data.members) && data.members.length > 0) {
+            const container = document.getElementById("avatars");
+            container.innerHTML = "";
+            data.members.slice(0, 7).forEach((m) => {
+              if (!m.avatar_url) return;
+              const img = document.createElement("img");
+              img.src = m.avatar_url;
+              img.alt = m.username || "Member";
+              img.loading = "lazy";
+              container.appendChild(img);
+            });
+            if (container.children.length > 0) {
+              document.getElementById("avatar-strip").hidden = false;
+            }
+          }
+        })
+        .catch(() => {});
+    })();
+  </script>
+</body>
+
+</html>
